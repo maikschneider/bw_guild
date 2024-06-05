@@ -145,7 +145,7 @@ class UserRepository extends AbstractDemandRepository
         $bookmarkName = $tableName . '_' . $recordUid;
         $connection = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable('fe_users');
         $sql = 'update fe_users set bookmarks=CONCAT(bookmarks, ",", "' . $bookmarkName . '") where uid=' . $userId . ' and bookmarks not regexp "' . $bookmarkName . ',| . ' . $bookmarkName . '$";';
-        $connection->executeQuery($sql);
+        $connection->executeStatement($sql);
     }
 
     public function removeBookmarkForUser(int $userId, string $tableName, int $recordUid)
@@ -158,7 +158,7 @@ class UserRepository extends AbstractDemandRepository
             return $bookmark !== $bookmarkName;
         });
         $sql = 'update fe_users set bookmarks="' . implode(',', $bookmarks) . '" where uid=' . $userId . ';';
-        $connection->executeQuery($sql);
+        $connection->executeStatement($sql);
     }
 
     /**
